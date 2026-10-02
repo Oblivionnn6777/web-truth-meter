@@ -90,7 +90,7 @@ export const analyzeSource = createServerFn({ method: "POST" })
 
     // 4. Evidence & references
     const ev: Category = { name: "Evidence & references", score: 0, max: 20, notes: [] };
-    const links = [...html.matchAll(/href=["'](https?:\/\/[^"']+)/gi)].map((m) => { try { return new URL(m[1]).hostname.replace(/^www\./, ""); } catch { return ""; } });
+    const links = [...html.matchAll(/href=["'](https?:\/\/[^"']+)/gi)].map((m) => { try { return new URL(m[1] ?? "").hostname.replace(/^www\./, ""); } catch { return ""; } });
     const external = new Set(links.filter((h) => h && h !== domain && !h.endsWith("." + domain)));
     const citations = [...external].filter((h) => /\.(edu|gov)|doi\.org|ncbi|who\.int|jstor|nature\.com|springer/.test(h)).length;
     ev.score += Math.min(10, external.size);
