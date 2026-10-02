@@ -37,7 +37,7 @@ function Index() {
           </div>
           <div className="mt-6 flex justify-center gap-3">
             <Link to="/check" className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:bg-primary/90">Check a Source</Link>
-            <Link to="/how-it-works" className="rounded-lg border border-border bg-card px-5 py-3 font-medium hover:bg-muted">Learn How It Works</Link>
+            <Link to="/guide" className="rounded-lg border border-border bg-card px-5 py-3 font-medium hover:bg-muted">Learn How It Works</Link>
           </div>
         </div>
       </section>
