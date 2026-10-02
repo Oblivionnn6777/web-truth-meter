@@ -14,7 +14,7 @@ export type Report = {
 
 const SENSATIONAL = [
   "shocking", "you won't believe", "miracle", "secret they", "exposed", "must see",
-  "unbelievable", "destroyed", "doctors hate", "100% proven", "breaking!!!",
+  "unbelievable", "doctors hate", "100% proven", "breaking!!!",
 ];
 const TRUSTED = [
   "wikipedia.org", "britannica.com", "nature.com", "sciencedirect.com", "ncbi.nlm.nih.gov",
