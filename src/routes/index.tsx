@@ -1,24 +1,60 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteHeader, SiteFooter } from "@/components/SiteHeader";
+import { UrlForm } from "@/components/UrlForm";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Credisite — Search with Sight, Find What's Right!" },
+      { name: "description", content: "Check if a website or article is credible before you cite it. Built for students, teachers and researchers." },
+      { property: "og:title", content: "Credisite — Check your sources" },
+      { property: "og:description", content: "Paste a link and get a clear, explained credibility score." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const levels = [
+  { tone: "bg-high", label: "High credibility", text: "Strong signals: known publisher, named author, cited evidence." },
+  { tone: "bg-medium", label: "Medium credibility", text: "Some trustworthy traits — evaluate carefully before citing." },
+  { tone: "bg-low", label: "Low credibility", text: "Concerns found — verify with other sources first." },
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen">
+      <SiteHeader />
+      <section className="paper-grid border-b border-border">
+        <div className="mx-auto max-w-4xl px-5 py-20 text-center sm:py-28">
+          <h1 className="text-6xl font-semibold sm:text-7xl">Credisite</h1>
+          <p className="mt-4 font-display text-2xl italic text-accent sm:text-3xl">Search with Sight, Find What's Right!</p>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+            Check your sources. Understand your information. Research with confidence.
+          </p>
+          <div className="mx-auto mt-10 max-w-2xl text-left">
+            <p className="mb-2 text-sm font-medium">Paste a website URL or article link</p>
+            <UrlForm />
+          </div>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link to="/check" className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:bg-primary/90">Check a Source</Link>
+            <Link to="/how-it-works" className="rounded-lg border border-border bg-card px-5 py-3 font-medium hover:bg-muted">Learn How It Works</Link>
+          </div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <h2 className="text-3xl font-semibold">Every result comes with reasons</h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">No mystery verdicts. Credisite scores five things you can check yourself, then shows you exactly what it found.</p>
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {levels.map((l) => (
+            <div key={l.label} className="rounded-xl border border-border bg-card p-6">
+              <span className={`inline-block size-3 rounded-full ${l.tone}`} />
+              <h3 className="mt-3 text-xl font-semibold">{l.label}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{l.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <SiteFooter />
     </div>
   );
 }
