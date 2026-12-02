@@ -4,7 +4,7 @@ import { levelStyle } from "@/components/ReportView";
 import { clearHistory, fmtDate, useHistory } from "@/lib/history";
 
 export const Route = createFileRoute("/history")({
-  head: () => ({ meta: [{ title: "Search History — Credisite" }, { name: "description", content: "Sources you've analyzed with Credisite." }, { property: "og:title", content: "Search History — Credisite" }, { property: "og:description", content: "Revisit your previous credibility reports." }] }),
+  head: () => ({ meta: [{ title: "Search History — Credisite" }, { name: "description", content: "Sources you've analyzed with Credisite." }, { property: "og:title", content: "Search History — Credisite" }, { property: "og:description", content: "Revisit your previous credibility reports." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: History,
 });
 

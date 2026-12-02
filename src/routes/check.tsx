@@ -17,6 +17,8 @@ export const Route = createFileRoute("/check")({
       { name: "description", content: "Paste any website or article URL and get an explained credibility score out of 100." },
       { property: "og:title", content: "Source Credibility Checker — Credisite" },
       { property: "og:description", content: "Analyze a source and see why it scored High, Medium, or Low." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Check,

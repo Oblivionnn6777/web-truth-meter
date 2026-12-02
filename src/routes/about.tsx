@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Page } from "@/components/SiteHeader";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({ meta: [{ title: "About Credisite" }, { name: "description", content: "What Credisite is, why it was created, and who it's for." }, { property: "og:title", content: "About Credisite" }, { property: "og:description", content: "A credible-research tool for SHS and college students of STI College Dasmariñas." }] }),
+  head: () => ({ meta: [{ title: "About Credisite" }, { name: "description", content: "What Credisite is, why it was created, and who it's for." }, { property: "og:title", content: "About Credisite" }, { property: "og:description", content: "A credible-research tool for SHS and college students of STI College Dasmariñas." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: About,
 });
 

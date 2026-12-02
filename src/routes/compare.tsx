@@ -7,7 +7,7 @@ import { analyzeSource, type Report } from "@/lib/credibility.functions";
 import { saveReport } from "@/lib/history";
 
 export const Route = createFileRoute("/compare")({
-  head: () => ({ meta: [{ title: "Compare Sources — Credisite" }, { name: "description", content: "Compare the credibility of up to four sources side by side." }, { property: "og:title", content: "Compare Sources — Credisite" }, { property: "og:description", content: "See why different sources have different levels of reliability." }] }),
+  head: () => ({ meta: [{ title: "Compare Sources — Credisite" }, { name: "description", content: "Compare the credibility of up to four sources side by side." }, { property: "og:title", content: "Compare Sources — Credisite" }, { property: "og:description", content: "See why different sources have different levels of reliability." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Compare,
 });
 

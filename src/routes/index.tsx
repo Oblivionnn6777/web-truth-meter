@@ -9,6 +9,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Check if a website or article is credible before you cite it. Built for students, teachers and researchers." },
       { property: "og:title", content: "Credisite — Check your sources" },
       { property: "og:description", content: "Paste a link and get a clear, explained credibility score." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
@@ -26,9 +28,9 @@ function Index() {
       <SiteHeader />
       <section className="paper-grid border-b border-border">
         <div className="mx-auto max-w-4xl px-5 py-20 text-center sm:py-28">
-          <h1 className="text-6xl font-semibold sm:text-7xl">Credisite</h1>
-          <p className="mt-4 font-display text-2xl italic text-accent dark:text-high sm:text-3xl">Search with Sight, Find What's Right!</p>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+          <h1 className="font-brand text-7xl font-extrabold leading-none text-primary sm:text-8xl">Credisite</h1>
+          <p className="mt-5 font-display text-2xl italic text-accent sm:text-3xl">Search with Sight, Find What's Right!</p>
+          <p className="mx-auto mt-5 max-w-xl text-xl font-medium text-muted-foreground">
             Check your sources. Understand your information. Research with confidence.
           </p>
           <div className="mx-auto mt-10 max-w-2xl text-left">
@@ -36,8 +38,8 @@ function Index() {
             <UrlForm />
           </div>
           <div className="mt-6 flex justify-center gap-3">
-            <Link to="/check" className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:bg-primary/90">Check a Source</Link>
-            <Link to="/guide" className="rounded-lg border border-border bg-card px-5 py-3 font-medium hover:bg-muted">Learn How It Works</Link>
+            <Link to="/check" className="motion-button rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground hover:bg-primary/90">Check a Source</Link>
+            <Link to="/guide" className="motion-button rounded-lg border border-border bg-card px-5 py-3 font-medium hover:bg-muted">Learn How It Works</Link>
           </div>
         </div>
       </section>

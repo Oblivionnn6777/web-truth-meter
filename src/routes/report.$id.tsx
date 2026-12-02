@@ -4,7 +4,7 @@ import { ReportView } from "@/components/ReportView";
 import { useHistory } from "@/lib/history";
 
 export const Route = createFileRoute("/report/$id")({
-  head: () => ({ meta: [{ title: "Source Report — Credisite" }, { name: "description", content: "A saved Credisite credibility report." }, { property: "og:title", content: "Source Report — Credisite" }, { property: "og:description", content: "A saved Credisite credibility report." }] }),
+  head: () => ({ meta: [{ title: "Source Report — Credisite" }, { name: "description", content: "A saved Credisite credibility report." }, { property: "og:title", content: "Source Report — Credisite" }, { property: "og:description", content: "A saved Credisite credibility report." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: ReportPage,
 });
 

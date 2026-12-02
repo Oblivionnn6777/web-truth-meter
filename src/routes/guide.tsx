@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Page } from "@/components/SiteHeader";
 
 export const Route = createFileRoute("/guide")({
-  head: () => ({ meta: [{ title: "How to Fact-Check Information — Credisite" }, { name: "description", content: "Six simple checks students can use to evaluate any online source." }, { property: "og:title", content: "How to Fact-Check Information — Credisite" }, { property: "og:description", content: "Quick, student-friendly tips for checking online sources." }] }),
+  head: () => ({ meta: [{ title: "How to Fact-Check Information — Credisite" }, { name: "description", content: "Six simple checks students can use to evaluate any online source." }, { property: "og:title", content: "How to Fact-Check Information — Credisite" }, { property: "og:description", content: "Quick, student-friendly tips for checking online sources." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Guide,
 });
 
@@ -32,7 +32,7 @@ function Guide() {
       </div>
       <div className="mt-10 rounded-xl bg-secondary p-6">
         <p className="text-lg">Ready to practice? Paste a source and see how it scores on each of these checks.</p>
-        <Link to="/check" className="mt-4 inline-block rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground">Check a Source</Link>
+        <Link to="/check" className="motion-button mt-4 inline-block rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground">Check a Source</Link>
       </div>
     </Page>
   );

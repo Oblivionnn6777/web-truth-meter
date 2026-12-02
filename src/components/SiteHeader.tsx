@@ -36,7 +36,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <Link to="/" className="flex shrink-0 items-center gap-2">
           <img src={logo} alt="" width={32} height={32} className="size-8" />
-          <span className="font-display text-xl font-semibold">Credisite</span>
+          <span className="font-brand text-xl font-bold">Credisite</span>
         </Link>
         <nav className="hidden items-center gap-1 text-sm lg:flex">
           {links.map((l) => (
@@ -44,9 +44,9 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link to="/check" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Check a Source</Link>
+          <Link to="/check" className="motion-button rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Check a Source</Link>
           <div className="flex items-center gap-1.5 rounded-md border border-border px-2 py-1.5" aria-label="Color theme">
-            <Sun aria-hidden="true" className="size-4 text-muted-foreground" />
+            <Sun aria-hidden="true" className="theme-icon theme-sun size-4" />
             <span className="hidden text-xs text-muted-foreground sm:inline">Light</span>
             <Switch
               checked={darkMode}
@@ -54,7 +54,7 @@ export function SiteHeader() {
               aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
             />
             <span className="hidden text-xs text-muted-foreground sm:inline">Dark</span>
-            <Moon aria-hidden="true" className="size-4 text-muted-foreground" />
+            <Moon aria-hidden="true" className="theme-icon size-4 text-muted-foreground" />
           </div>
           <Button
             variant="outline"
