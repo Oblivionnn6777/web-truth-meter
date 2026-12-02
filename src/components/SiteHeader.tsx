@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import logo from "@/assets/credisite-logo.png";
+import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 
 const links = [
   { to: "/", label: "Home" },
@@ -13,6 +16,21 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("credisite-theme");
+    const isDark = savedTheme === "dark";
+    setDarkMode(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
+
+  const changeTheme = (isDark: boolean) => {
+    setDarkMode(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+    window.localStorage.setItem("credisite-theme", isDark ? "dark" : "light");
+  };
+
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
@@ -27,11 +45,33 @@ export function SiteHeader() {
         </nav>
         <div className="flex items-center gap-2">
           <Link to="/check" className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90">Check a Source</Link>
-          <button onClick={() => setOpen(!open)} aria-label="Menu" className="rounded-md border border-border px-3 py-2 text-sm lg:hidden">{open ? "Close" : "Menu"}</button>
+          <div className="flex items-center gap-1.5 rounded-md border border-border px-2 py-1.5" aria-label="Color theme">
+            <Sun aria-hidden="true" className="size-4 text-muted-foreground" />
+            <span className="hidden text-xs text-muted-foreground sm:inline">Light</span>
+            <Switch
+              checked={darkMode}
+              onCheckedChange={changeTheme}
+              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+            />
+            <span className="hidden text-xs text-muted-foreground sm:inline">Dark</span>
+            <Moon aria-hidden="true" className="size-4 text-muted-foreground" />
+          </div>
+          <Button
+            variant="outline"
+            size="icon"
+            onClick={() => setOpen(!open)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            title={open ? "Close menu" : "Open menu"}
+            className="lg:hidden"
+          >
+            {open ? <X /> : <Menu />}
+          </Button>
         </div>
       </div>
       {open && (
-        <nav className="border-t border-border px-5 py-3 lg:hidden">
+        <nav id="mobile-navigation" className="border-t border-border px-5 py-3 lg:hidden">
           {links.map((l) => (
             <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="block rounded-md px-2 py-2.5 text-muted-foreground" activeOptions={{ exact: true }} activeProps={{ className: "!text-foreground font-medium" }}>{l.label}</Link>
           ))}

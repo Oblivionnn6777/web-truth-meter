@@ -27,7 +27,7 @@ function Index() {
       <section className="paper-grid border-b border-border">
         <div className="mx-auto max-w-4xl px-5 py-20 text-center sm:py-28">
           <h1 className="text-6xl font-semibold sm:text-7xl">Credisite</h1>
-          <p className="mt-4 font-display text-2xl italic text-accent sm:text-3xl">Search with Sight, Find What's Right!</p>
+          <p className="mt-4 font-display text-2xl italic text-accent dark:text-high sm:text-3xl">Search with Sight, Find What's Right!</p>
           <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
             Check your sources. Understand your information. Research with confidence.
           </p>
