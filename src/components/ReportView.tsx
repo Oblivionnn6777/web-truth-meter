@@ -53,6 +53,30 @@ export function ReportView({ r }: { r: Report }) {
         </div>
       </div>
 
+      {!!r.relatedArticles?.length && (
+        <section className="rounded-xl border-2 border-low/50 bg-secondary p-6">
+          <h2 className="text-2xl font-semibold">Find related coverage from trusted publishers</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            This article received a low score. Search the same topic on established news sites; each link opens live results, so review individual articles before citing them.
+          </p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {r.relatedArticles.map((suggestion) => (
+              <a
+                key={suggestion.publisher}
+                href={suggestion.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Search ${suggestion.publisher} for articles about ${suggestion.topic}`}
+                className="flex min-h-24 flex-col justify-between rounded-lg border border-border bg-card p-4 font-medium hover:border-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <span>{suggestion.publisher}</span>
+                <span className="mt-3 text-sm text-primary">Search related articles ↗</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       <Section title="Source information">
         <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
           {[["Website name", r.siteName], ["Domain", r.domain], ["Article title", r.title], ["Author", r.author], ["Publication date", r.published ? fmtDate(r.published) : null], ["URL", r.url]].map(([k, v]) => (

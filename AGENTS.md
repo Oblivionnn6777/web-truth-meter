@@ -9,3 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 - Credibility scoring is rule-based in src/lib/credibility.functions.ts (server fn fetches the page); keep reasons per category so scores stay explainable.
+- Related-source searches are generated in src/lib/related-articles.ts and shown only for LOW reports; keep them publisher-scoped and label them as search results, not verified endorsements.

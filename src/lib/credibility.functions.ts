@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { getRelatedArticleSearches, type RelatedArticleSearch } from "@/lib/related-articles";
 
 export type Level = "HIGH" | "MEDIUM" | "LOW";
 export type Category = { name: string; score: number; max: number; notes: string[] };
@@ -25,6 +26,7 @@ export type Report = {
   summary: { evidence: "Strong" | "Moderate" | "Weak"; bias: "Low" | "Medium" | "High"; references: "Yes" | "Some" | "No" };
   recommendation: string;
   fetched: boolean;
+  relatedArticles?: RelatedArticleSearch[];
 };
 
 const SENSATIONAL = ["shocking", "you won't believe", "miracle", "secret they", "exposed", "must see", "unbelievable", "doctors hate", "100% proven", "mind-blowing", "jaw-dropping", "wake up"];
@@ -249,11 +251,12 @@ export const analyzeSource = createServerFn({ method: "POST" })
       : level === "MEDIUM"
         ? "Consider verifying the claims using additional reliable sources before using this information in academic work."
         : "Be careful with this source. Look for the same information from a school, government, or established news source before relying on it.";
+    const relatedArticles = getRelatedArticleSearches(level, title, u.toString());
 
     return {
       id: crypto.randomUUID(), analyzedAt: new Date().toISOString(), url: u.toString(), domain, siteName, title, author, published,
       score, level, categories: cats, findings, disinfo,
       evidence: { externalCount: external.length, officialLinks: official.slice(0, 12), hasReferences },
-      bias, summary, recommendation, fetched,
+      bias, summary, recommendation, fetched, relatedArticles,
     };
   });
