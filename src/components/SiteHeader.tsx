@@ -84,7 +84,7 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-border py-8 text-center text-sm text-muted-foreground">
-      Credisite · Search with Sight, Find What's Right! · A research prototype for the STI College Dasmariñas community
+      Credisite · Search with Sight, Find What's Right! · A research prototype for the STI College Dasmariñas Community · © 2026 All rights reserved.
     </footer>
   );
 }
